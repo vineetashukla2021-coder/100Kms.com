@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100kms.com — Adventure Doesn't Require a Flight</title>
+<meta name="description" content="Discover extraordinary experiences within 100 kilometers of your city. Hidden destinations, nature escapes, heritage journeys, and unforgettable day trips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF8F3;
+    --warm-white: #FEFCF8;
+    --earth-dark: #1C1A16;
+    --earth-mid: #3D3830;
+    --earth-warm: #6B5E4E;
+    --earth-light: #A89880;
+    --sand: #D4C4AC;
+    --sunrise: #E8845A;
+    --sunrise-light: #F2A882;
+    --sunrise-pale: #FDF0E8;
+    --forest: #4A5E4A;
+    --forest-light: #7A9B7A;
+    --gold: #C9A84C;
+    --gold-light: #E8D090;
+    --whatsapp: #25D366;
+    --whatsapp-dark: #128C7E;
+    --text-dark: #1C1A16;
+    --text-mid: #4A4540;
+    --text-light: #8A8078;
+    --border: rgba(107,94,78,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* NOISE */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 9999;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100; padding: 1.25rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(250,248,243,0.92);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border); padding: 1rem 3rem;
+  }
+  .nav-logo {
+    display: inline-flex; align-items: center;
+    text-decoration: none; transition: opacity 0.4s;
+    flex-shrink: 0;
+  }
+  .nav-logo:hover { opacity: 0.85; }
+  .nav-logo svg { height: 46px; width: auto; }
+  nav.scrolled .nav-logo svg .logo-100 { fill: var(--earth-dark); }
+  nav.scrolled .nav-logo svg .logo-kms { fill: var(--earth-dark); }
+  nav.scrolled .nav-logo svg .logo-stone { fill: var(--earth-dark); stroke: var(--earth-dark); }
+  nav.scrolled .nav-logo svg .logo-stone-fill { fill: var(--cream); }
+  nav.scrolled .nav-logo svg .logo-100-text { fill: var(--earth-dark); }
+
+  /* Logo SVG color transitions */
+  .nav-logo svg text, .nav-logo svg rect, .nav-logo svg path, .nav-logo svg circle { transition: fill 0.4s; }
+  nav.scrolled .logo-board-path { fill: #1C1A16 !important; }
+  nav.scrolled .logo-100-num { fill: #FAF8F3 !important; }
+  nav.scrolled .logo-kms-text { fill: #1C1A16 !important; }
+  nav.scrolled .logo-post-rect { fill: #3D3830 !important; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.8);
+    text-decoration: none; transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--text-mid); }
+  .nav-links a:hover { color: var(--sunrise) !important; }
+  .nav-cta {
+    background: var(--sunrise); color: white !important;
+    padding: 0.55rem 1.4rem; border-radius: 100px;
+    font-weight: 500 !important; transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: #d4744c !important; transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: white; border-radius: 2px; transition: all 0.3s; }
+  nav.scrolled .hamburger span { background: var(--earth-dark); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative; height: 100vh; min-height: 700px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=85&auto=format&fit=crop');
+    background-size: cover; background-position: center 40%;
+    transform: scale(1.05); animation: heroZoom 18s ease-out forwards;
+  }
+  @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.0); } }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(8,6,4,0.78) 0%, rgba(8,6,4,0.62) 45%, rgba(8,6,4,0.80) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2; text-align: center;
+    max-width: 900px; padding: 0 2rem;
+    opacity: 0; animation: heroFadeUp 1.2s 0.4s ease forwards;
+  }
+  @keyframes heroFadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-label {
+    display: inline-block; font-size: 0.72rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--sunrise-light); margin-bottom: 1.5rem; font-weight: 400;
+  }
+  .hero-label::before, .hero-label::after { content: '—'; margin: 0 0.6rem; opacity: 0.6; }
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 6.5rem); color: #FFFFFF; font-weight: 300;
+    line-height: 1.05; margin-bottom: 1.8rem; text-shadow: 0 2px 12px rgba(0,0,0,0.7), 0 6px 40px rgba(0,0,0,0.5);
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: clamp(0.95rem, 2vw, 1.15rem); color: rgba(255,255,255,0.95);
+    max-width: 640px; margin: 0 auto 3rem; font-weight: 300; line-height: 1.75; letter-spacing: 0.01em;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  }
+  .hero-buttons { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sunrise); color: white; padding: 1rem 2.5rem;
+    border-radius: 100px; font-size: 0.88rem; font-weight: 500; letter-spacing: 0.06em;
+    text-decoration: none; border: none; cursor: pointer; transition: all 0.3s ease;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: #d4744c; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(232,132,90,0.4); }
+  .btn-secondary {
+    background: transparent; color: white; padding: 1rem 2.5rem;
+    border-radius: 100px; font-size: 0.88rem; font-weight: 400; letter-spacing: 0.06em;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.45); cursor: pointer; transition: all 0.3s ease;
+  }
+  .btn-secondary:hover { border-color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.1); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    opacity: 0; animation: heroFadeUp 1s 1.5s ease forwards;
+  }
+  .hero-scroll span { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .scroll-line { width: 1px; height: 50px; background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+  @keyframes scrollPulse { 0%, 100% { opacity: 0.4; transform: scaleY(1); } 50% { opacity: 1; transform: scaleY(1.1); } }
+
+  /* ── STAT BAR ── */
+  .stat-bar { background: var(--earth-dark); padding: 1.8rem 0; overflow: hidden; }
+  .stat-bar-inner { display: flex; justify-content: center; gap: 0; max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+  .stat-item { flex: 1; text-align: center; padding: 0 2rem; position: relative; }
+  .stat-item + .stat-item::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 1px; height: 40px; background: rgba(255,255,255,0.12); }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--gold-light); font-weight: 500; line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 7rem 2rem; }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sunrise); display: block; margin-bottom: 1.2rem; font-weight: 400; }
+  .section-title { font-size: clamp(2.2rem, 4.5vw, 3.8rem); color: var(--earth-dark); margin-bottom: 1.5rem; max-width: 700px; }
+  .section-title em { font-style: italic; color: var(--sunrise); }
+  .section-body { font-size: 1.05rem; color: var(--text-mid); max-width: 560px; line-height: 1.85; font-weight: 300; }
+
+  /* ════════════════════════════════════
+     FEATURED EXPERIENCE SECTION
+  ════════════════════════════════════ */
+  #featured-experience {
+    background: var(--warm-white);
+    padding: 6rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #featured-experience::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--sunrise), var(--gold), var(--sunrise));
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  .fe-header { text-align: center; margin-bottom: 3.5rem; }
+  .fe-header .section-title { max-width: 100%; text-align: center; }
+  .fe-header .section-body { max-width: 560px; margin: 0 auto; text-align: center; }
+
+  .fe-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 60px rgba(28,26,22,0.1);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    max-width: 1060px;
+    margin: 0 auto;
+    border: 1px solid var(--border);
+  }
+
+  .fe-image {
+    position: relative;
+    min-height: 540px;
+    overflow: hidden;
+  }
+  .fe-image img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform 0.7s ease;
+  }
+  .fe-card:hover .fe-image img { transform: scale(1.04); }
+  .fe-image-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(28,26,22,0.7) 0%, rgba(28,26,22,0.1) 50%, transparent 100%);
+  }
+  .fe-image-badges {
+    position: absolute; top: 1.5rem; left: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .fe-badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.4rem 0.9rem; border-radius: 100px;
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; backdrop-filter: blur(12px);
+  }
+  .fe-badge-live { background: rgba(37,211,102,0.9); color: white; }
+  .fe-badge-slots { background: rgba(232,132,90,0.9); color: white; }
+  .fe-image-bottom {
+    position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+  }
+  .fe-dest-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; color: white; font-weight: 400; line-height: 1.2;
+  }
+  .fe-dest-sub { font-size: 0.8rem; color: rgba(255,255,255,0.65); margin-top: 0.3rem; letter-spacing: 0.05em; }
+
+  .fe-details {
+    padding: 2.8rem 2.8rem;
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  .fe-meta-row {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; border-bottom: 1px solid var(--border);
+    padding-bottom: 1.5rem; margin-bottom: 1.5rem;
+  }
+  .fe-meta-item { display: flex; flex-direction: column; gap: 0.2rem; }
+  .fe-meta-item + .fe-meta-item { padding-left: 1.5rem; border-left: 1px solid var(--border); }
+  .fe-meta-label { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); }
+  .fe-meta-value { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: var(--earth-dark); font-weight: 500; }
+
+  .fe-price-block {
+    display: flex; align-items: baseline; gap: 0.5rem;
+    margin-bottom: 1.5rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .fe-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem; color: var(--earth-dark); font-weight: 500; line-height: 1;
+  }
+  .fe-price-note { font-size: 0.82rem; color: var(--text-light); font-weight: 300; }
+
+  .fe-includes {
+    margin-bottom: 1.5rem; padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .fe-includes-title { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.9rem; }
+  .fe-includes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .fe-include-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; color: var(--text-mid); font-weight: 300;
+  }
+  .fe-include-check {
+    width: 18px; height: 18px; min-width: 18px;
+    background: var(--forest); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 0.6rem;
+  }
+
+  .fe-highlights {
+    margin-bottom: 1.8rem;
+  }
+  .fe-highlights-title { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-light); margin-bottom: 0.9rem; }
+  .fe-highlights-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .fe-highlight-tag {
+    background: var(--sunrise-pale); color: var(--earth-warm);
+    padding: 0.35rem 0.85rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 0.04em;
+    border: 1px solid rgba(232,132,90,0.2);
+  }
+
+  .fe-buttons { display: flex; flex-direction: column; gap: 0.9rem; }
+
+  .btn-whatsapp {
+    display: flex; align-items: center; justify-content: center; gap: 0.7rem;
+    background: var(--whatsapp); color: white;
+    padding: 1rem 2rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.04em;
+    text-decoration: none; border: none; cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-whatsapp:hover { background: var(--whatsapp-dark); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,211,102,0.35); }
+  .btn-whatsapp svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  .btn-reserve {
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; color: var(--earth-dark);
+    padding: 1rem 2rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 400; letter-spacing: 0.04em;
+    text-decoration: none; border: 1.5px solid var(--border); cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .btn-reserve:hover { border-color: var(--sunrise); color: var(--sunrise); transform: translateY(-1px); }
+
+  /* ════════════════════════════════════
+     RESERVE INTEREST POPUP
+  ════════════════════════════════════ */
+  .popup-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(28,26,22,0.7); backdrop-filter: blur(8px);
+    z-index: 1000; align-items: center; justify-content: center; padding: 1.5rem;
+  }
+  .popup-overlay.open { display: flex; }
+
+  .popup-box {
+    background: var(--warm-white); border-radius: 16px;
+    width: 100%; max-width: 480px;
+    padding: 3rem 2.8rem; position: relative;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+    animation: popupIn 0.35s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+  @keyframes popupIn { from { opacity: 0; transform: scale(0.9) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+
+  .popup-close {
+    position: absolute; top: 1.2rem; right: 1.5rem;
+    background: none; border: none; cursor: pointer;
+    font-size: 1.3rem; color: var(--text-light); transition: color 0.3s; line-height: 1;
+  }
+  .popup-close:hover { color: var(--earth-dark); }
+  .popup-box h3 { font-size: 1.8rem; color: var(--earth-dark); margin-bottom: 0.4rem; }
+  .popup-box p { font-size: 0.88rem; color: var(--text-light); font-weight: 300; margin-bottom: 2rem; line-height: 1.6; }
+
+  .popup-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); font-weight: 400; }
+  .form-input {
+    padding: 0.85rem 1.1rem; border: 1.5px solid var(--border);
+    border-radius: 8px; background: white; font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; color: var(--earth-dark); outline: none; transition: border-color 0.3s;
+  }
+  .form-input:focus { border-color: var(--sunrise); }
+  .form-input::placeholder { color: var(--earth-light); }
+
+  .popup-submit {
+    margin-top: 0.5rem; background: var(--earth-dark); color: white;
+    padding: 1rem; border-radius: 100px; border: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.88rem; font-weight: 500;
+    letter-spacing: 0.06em; cursor: pointer; transition: all 0.3s;
+  }
+  .popup-submit:hover { background: var(--earth-mid); transform: translateY(-1px); box-shadow: 0 8px 30px rgba(28,26,22,0.2); }
+
+  .popup-success {
+    display: none; text-align: center; padding: 1rem 0;
+  }
+  .popup-success-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .popup-success h3 { font-size: 1.5rem; color: var(--forest); margin-bottom: 0.6rem; }
+  .popup-success p { font-size: 0.88rem; color: var(--text-mid); font-weight: 300; line-height: 1.7; }
+
+  /* ════════════════════════════════════
+     SMALL GROUPS SECTION
+  ════════════════════════════════════ */
+  #small-groups {
+    background: var(--earth-dark);
+    padding: 7rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #small-groups .section-title { color: var(--cream); max-width: 100%; text-align: center; }
+
+  .sg-intro {
+    text-align: center;
+    max-width: 600px; margin: 0 auto 4rem;
+    font-size: 1.05rem; color: rgba(255,255,255,0.55); font-weight: 300; line-height: 1.85;
+  }
+
+  .sg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto 3.5rem;
+  }
+
+  .sg-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 2.5rem 2rem;
+    text-align: center; transition: all 0.35s ease;
+    opacity: 0; transform: translateY(16px);
+  }
+  .sg-card.visible { opacity: 1; transform: translateY(0); }
+  .sg-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(232,132,90,0.3); transform: translateY(-4px); }
+  .sg-card-icon { font-size: 2.2rem; display: block; margin-bottom: 1.2rem; }
+  .sg-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--cream); margin-bottom: 0.6rem; font-weight: 400; }
+  .sg-card p { font-size: 0.84rem; color: rgba(255,255,255,0.45); line-height: 1.75; font-weight: 300; }
+
+  .sg-manifesto {
+    text-align: center;
+    max-width: 700px; margin: 0 auto;
+  }
+  .sg-manifesto-line {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+    color: rgba(255,255,255,0.15);
+    font-style: italic;
+    padding: 0.5rem 0;
+    transition: color 0.4s;
+    cursor: default;
+  }
+  .sg-manifesto-line:hover { color: rgba(255,255,255,0.85); }
+  .sg-manifesto-line.accent { color: var(--sunrise-light) !important; }
+
+  /* ════════════════════════════════════
+     WHATSAPP FLOATING BUTTON
+  ════════════════════════════════════ */
+  .wa-float {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    z-index: 500;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 0.6rem;
+  }
+  .wa-float-label {
+    background: var(--earth-dark); color: white;
+    padding: 0.5rem 1rem; border-radius: 100px;
+    font-size: 0.75rem; font-weight: 400; letter-spacing: 0.04em;
+    white-space: nowrap; opacity: 0; transform: translateX(10px);
+    transition: all 0.3s ease; pointer-events: none;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .wa-float:hover .wa-float-label { opacity: 1; transform: translateX(0); }
+  .wa-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--whatsapp);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; box-shadow: 0 6px 30px rgba(37,211,102,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: waPulse 2.5s ease-in-out infinite;
+  }
+  .wa-btn:hover { transform: scale(1.1); box-shadow: 0 10px 40px rgba(37,211,102,0.55); animation: none; }
+  .wa-btn svg { width: 30px; height: 30px; }
+  @keyframes waPulse {
+    0%, 100% { box-shadow: 0 6px 30px rgba(37,211,102,0.4), 0 0 0 0 rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 6px 30px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0); }
+  }
+
+  /* ── PROBLEM SECTION ── */
+  #problem { background: var(--warm-white); }
+  .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; margin-top: 4rem; }
+  .problem-visual { position: relative; border-radius: 4px; overflow: hidden; }
+  .problem-visual img { width: 100%; height: 480px; object-fit: cover; display: block; border-radius: 4px; }
+  .problem-img-caption { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; background: rgba(28,26,22,0.75); backdrop-filter: blur(10px); padding: 1rem 1.4rem; border-radius: 3px; color: rgba(255,255,255,0.85); font-size: 0.8rem; letter-spacing: 0.04em; font-style: italic; }
+  .problem-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+  .problem-card { display: flex; gap: 1.4rem; align-items: flex-start; padding: 1.5rem 1.8rem; background: var(--cream); border-radius: 4px; border: 1px solid var(--border); transition: all 0.35s ease; opacity: 0; transform: translateX(20px); }
+  .problem-card.visible { opacity: 1; transform: translateX(0); }
+  .problem-card:hover { border-color: var(--sunrise-light); transform: translateX(4px); box-shadow: 0 4px 24px rgba(232,132,90,0.1); }
+  .problem-icon { width: 44px; height: 44px; min-width: 44px; background: var(--sunrise-pale); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .problem-card h4 { font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500; color: var(--earth-dark); margin-bottom: 0.3rem; }
+  .problem-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.65; font-weight: 300; }
+
+  /* ── PHILOSOPHY ── */
+  #philosophy { background: var(--earth-dark); position: relative; overflow: hidden; }
+  #philosophy::before { content: '100'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Cormorant Garamond', serif; font-size: 35vw; color: rgba(255,255,255,0.02); font-weight: 600; user-select: none; pointer-events: none; white-space: nowrap; }
+  #philosophy .section-title { color: var(--cream); max-width: 100%; }
+  #philosophy .section-body { color: rgba(255,255,255,0.55); }
+  .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.08); margin-top: 5rem; border-radius: 4px; overflow: hidden; }
+  .pillar { background: var(--earth-dark); padding: 3rem 2.2rem; position: relative; overflow: hidden; cursor: default; transition: background 0.4s; }
+  .pillar::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--sunrise), var(--gold)); transform: scaleX(0); transform-origin: left; transition: transform 0.45s ease; }
+  .pillar:hover { background: var(--earth-mid); }
+  .pillar:hover::before { transform: scaleX(1); }
+  .pillar-num { font-family: 'Cormorant Garamond', serif; font-size: 4.5rem; color: rgba(255,255,255,0.07); font-weight: 600; line-height: 1; margin-bottom: 2rem; }
+  .pillar-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+  .pillar h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--cream); margin-bottom: 0.8rem; font-weight: 400; }
+  .pillar p { font-size: 0.84rem; color: rgba(255,255,255,0.45); line-height: 1.75; font-weight: 300; }
+
+  /* ── EXPERIENCE CATEGORIES ── */
+  #experiences { background: var(--cream); }
+  .experiences-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem; }
+  .exp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+  .exp-card { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 3/4; cursor: pointer; opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.4s; }
+  .exp-card.visible { opacity: 1; transform: translateY(0); }
+  .exp-card:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+  .exp-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s ease; display: block; }
+  .exp-card:hover img { transform: scale(1.07); }
+  .exp-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,26,22,0.85) 0%, rgba(28,26,22,0.15) 55%, transparent 100%); transition: opacity 0.4s; }
+  .exp-card:hover .exp-card-overlay { opacity: 0.85; }
+  .exp-card-info { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; }
+  .exp-tag { display: inline-block; background: var(--sunrise); color: white; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 100px; margin-bottom: 0.7rem; }
+  .exp-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: white; font-weight: 400; }
+  .exp-card p { font-size: 0.78rem; color: rgba(255,255,255,0.65); margin-top: 0.3rem; font-weight: 300; transform: translateY(6px); opacity: 0; transition: all 0.3s ease 0.05s; }
+  .exp-card:hover p { transform: translateY(0); opacity: 1; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--sunrise-pale); position: relative; overflow: hidden; }
+  .how-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-top: 4rem; }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step { display: flex; gap: 2rem; padding: 2.5rem 0; position: relative; opacity: 0; transform: translateX(-15px); transition: all 0.5s ease; }
+  .step.visible { opacity: 1; transform: translateX(0); }
+  .step + .step { border-top: 1px solid rgba(232,132,90,0.2); }
+  .step-num-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; flex-shrink: 0; }
+  .step-num { width: 52px; height: 52px; min-width: 52px; background: var(--earth-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold-light); font-weight: 500; flex-shrink: 0; }
+  .step-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--earth-dark); margin-bottom: 0.6rem; font-weight: 400; }
+  .step-content p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; font-weight: 300; }
+  .how-visual { position: relative; }
+  .how-visual img { width: 100%; height: 560px; object-fit: cover; border-radius: 6px; display: block; }
+  .how-badge { position: absolute; top: 2rem; right: -1.5rem; background: var(--earth-dark); padding: 1.4rem 1.8rem; border-radius: 4px; text-align: center; box-shadow: 0 8px 40px rgba(0,0,0,0.25); }
+  .how-badge-num { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; color: var(--gold-light); font-weight: 500; line-height: 1; display: block; }
+  .how-badge-text { font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-top: 0.3rem; display: block; }
+
+  /* ── VISION ── */
+  #vision { background: var(--earth-dark); position: relative; overflow: hidden; text-align: center; }
+  .vision-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600&q=70&auto=format&fit=crop'); background-size: cover; background-position: center; opacity: 0.12; }
+  .vision-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; }
+  .vision-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3.5vw, 2.8rem); color: var(--cream); font-weight: 300; line-height: 1.55; font-style: italic; margin: 2rem 0 3rem; position: relative; }
+  .vision-quote::before { content: '\201C'; font-size: 8rem; color: var(--sunrise); opacity: 0.3; position: absolute; top: -2rem; left: -2rem; font-family: 'Cormorant Garamond', serif; line-height: 1; }
+  .vision-author { font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+
+  /* ── CITIES ── */
+  #cities { background: var(--warm-white); }
+  .cities-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .city-card { position: relative; border-radius: 6px; overflow: hidden; cursor: pointer; opacity: 0; transform: translateY(16px); transition: opacity 0.5s, transform 0.5s, box-shadow 0.4s; }
+  .city-card.visible { opacity: 1; transform: translateY(0); }
+  .city-card:hover { box-shadow: 0 24px 60px rgba(0,0,0,0.18); }
+  .city-card img { width: 100%; height: 260px; object-fit: cover; display: block; transition: transform 0.6s ease; }
+  .city-card:hover img { transform: scale(1.06); }
+  .city-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,26,22,0.78) 0%, transparent 60%); }
+  .city-info { position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem; display: flex; align-items: flex-end; justify-content: space-between; }
+  .city-info h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: white; font-weight: 400; }
+  .city-info p { font-size: 0.78rem; color: rgba(255,255,255,0.6); margin-top: 0.2rem; }
+  .city-badge { background: var(--gold); color: var(--earth-dark); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.85rem; border-radius: 100px; font-weight: 500; white-space: nowrap; }
+
+  /* ── SIGNUP ── */
+  #signup { background: var(--cream); position: relative; overflow: hidden; text-align: center; }
+  .signup-bg-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: 'Cormorant Garamond', serif; font-size: 28vw; color: rgba(232,132,90,0.05); font-weight: 600; pointer-events: none; user-select: none; white-space: nowrap; letter-spacing: -0.05em; }
+  .signup-content { position: relative; z-index: 2; max-width: 620px; margin: 0 auto; }
+  #signup .section-title { max-width: 100%; font-size: clamp(2rem, 4vw, 3.5rem); text-align: center; }
+  #signup .section-body { max-width: 100%; text-align: center; margin: 1.2rem auto 2.5rem; }
+  .signup-form { display: flex; gap: 0; max-width: 480px; margin: 0 auto 1.5rem; border-radius: 100px; overflow: hidden; box-shadow: 0 4px 40px rgba(232,132,90,0.15); border: 1.5px solid var(--border); }
+  .signup-form input { flex: 1; padding: 1rem 1.8rem; border: none; background: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--earth-dark); outline: none; min-width: 0; }
+  .signup-form input::placeholder { color: var(--earth-light); }
+  .signup-form button { background: var(--sunrise); color: white; padding: 1rem 2rem; border: none; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; cursor: pointer; transition: background 0.3s; white-space: nowrap; }
+  .signup-form button:hover { background: #d4744c; }
+  .signup-note { font-size: 0.78rem; color: var(--text-light); letter-spacing: 0.03em; }
+  .success-msg { display: none; background: var(--forest); color: white; padding: 1rem 2rem; border-radius: 100px; font-size: 0.88rem; font-weight: 400; max-width: 480px; margin: 0 auto; text-align: center; }
+  .trust-bar { display: flex; justify-content: center; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; }
+  .trust-item { text-align: center; }
+  .trust-item .trust-num { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--sunrise); font-weight: 500; display: block; line-height: 1; }
+  .trust-item .trust-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-light); margin-top: 0.3rem; }
+
+  /* ════════════════════════════════════
+     CONTACT SECTION
+  ════════════════════════════════════ */
+  #contact {
+    background: var(--sunrise-pale);
+    padding: 7rem 2rem;
+    text-align: center;
+  }
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+  #contact .section-title { max-width: 100%; text-align: center; }
+  #contact .section-body { max-width: 100%; text-align: center; margin: 1rem auto 3rem; }
+  .contact-card {
+    background: white; border-radius: 16px;
+    padding: 3rem; border: 1px solid rgba(232,132,90,0.2);
+    box-shadow: 0 8px 40px rgba(232,132,90,0.08);
+    display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+  }
+  .contact-wa-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem; color: var(--earth-dark); font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .contact-wa-label {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-light); margin-top: -1rem;
+  }
+  .contact-divider { width: 40px; height: 1px; background: var(--border); }
+  .contact-email { font-size: 0.92rem; color: var(--text-mid); font-weight: 300; }
+  .contact-email a { color: var(--sunrise); text-decoration: none; }
+  .contact-email a:hover { text-decoration: underline; }
+
+  /* ════════════════════════════════════
+     FOUNDER NOTE
+  ════════════════════════════════════ */
+  #founder-note {
+    background: var(--cream);
+    padding: 7rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .fn-inner {
+    max-width: 860px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 2fr;
+    gap: 6rem; align-items: center;
+  }
+  .fn-left { text-align: right; }
+  .fn-deco {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; color: var(--sunrise); opacity: 0.15;
+    font-weight: 600; line-height: 1; display: block;
+    margin-bottom: 1.5rem;
+  }
+  .fn-left .section-label { text-align: right; }
+  .fn-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    color: var(--earth-dark); font-weight: 400; line-height: 1.15;
+  }
+  .fn-right {}
+  .fn-para {
+    font-size: 1.05rem; color: var(--text-mid); font-weight: 300;
+    line-height: 1.9; margin-bottom: 1.5rem;
+  }
+  .fn-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; color: var(--sunrise); font-style: italic;
+    margin-bottom: 1rem;
+  }
+  .fn-sig {
+    font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  /* ── FOOTER ── */
+  footer { background: var(--earth-dark); padding: 5rem 2rem 3rem; }
+  .footer-inner { max-width: 1180px; margin: 0 auto; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.08); gap: 3rem; flex-wrap: wrap; }
+  .footer-brand h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; color: var(--cream); font-weight: 400; letter-spacing: 0.05em; }
+  .footer-brand p { font-size: 0.82rem; color: rgba(255,255,255,0.4); font-style: italic; margin-top: 0.5rem; letter-spacing: 0.06em; }
+  .footer-contact-row { margin-top: 1rem; }
+  .footer-contact-row a { font-size: 0.84rem; color: var(--whatsapp); text-decoration: none; transition: opacity 0.3s; display: flex; align-items: center; gap: 0.4rem; }
+  .footer-contact-row a:hover { opacity: 0.8; }
+  .footer-contact-row .footer-email { font-size: 0.84rem; color: rgba(255,255,255,0.4); margin-top: 0.4rem; }
+  .footer-contact-row .footer-email a { color: rgba(255,255,255,0.4); font-size: inherit; }
+  .footer-contact-row .footer-email a:hover { color: rgba(255,255,255,0.7); }
+  .footer-links-group h4 { font-family: 'DM Sans', sans-serif; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 1.2rem; font-weight: 500; }
+  .footer-links-group ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+  .footer-links-group a { font-size: 0.88rem; color: rgba(255,255,255,0.55); text-decoration: none; transition: color 0.3s; letter-spacing: 0.02em; }
+  .footer-links-group a:hover { color: var(--sunrise-light); }
+  .footer-bottom { padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.2); letter-spacing: 0.04em; }
+  .footer-social { display: flex; gap: 1.2rem; }
+  .footer-social a { width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 0.85rem; color: rgba(255,255,255,0.4); transition: all 0.3s; }
+  .footer-social a:hover { border-color: var(--sunrise); color: var(--sunrise); transform: translateY(-2px); }
+
+  /* ── MOBILE MENU ── */
+  .mobile-menu { display: none; position: fixed; inset: 0; background: var(--earth-dark); z-index: 99; flex-direction: column; justify-content: center; align-items: center; gap: 2.5rem; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--cream); text-decoration: none; font-weight: 300; transition: color 0.3s; }
+  .mobile-menu a:hover { color: var(--sunrise); }
+  .mobile-close { position: absolute; top: 1.5rem; right: 2rem; background: none; border: none; color: rgba(255,255,255,0.5); font-size: 2rem; cursor: pointer; transition: color 0.3s; }
+  .mobile-close:hover { color: white; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    .exp-grid { grid-template-columns: repeat(2, 1fr); }
+    .fe-card { grid-template-columns: 1fr; }
+    .fe-image { min-height: 380px; }
+    .sg-grid { grid-template-columns: repeat(3, 1fr); }
+    .fn-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .fn-left { text-align: left; }
+    .fn-left .section-label { text-align: left; }
+    .fn-deco { font-size: 5rem; display: inline; margin-right: 0.5rem; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 0.9rem 1.5rem; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 5rem 1.5rem; }
+    .problem-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .problem-visual img { height: 320px; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .pillar { padding: 2rem 1.5rem; }
+    .experiences-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .exp-grid { grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+    .how-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .how-visual { display: none; }
+    .cities-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .city-card img { height: 200px; }
+    .stat-bar-inner { flex-wrap: wrap; gap: 1.5rem; }
+    .stat-item + .stat-item::before { display: none; }
+    .signup-form { flex-direction: column; border-radius: 12px; }
+    .signup-form input { border-radius: 12px 12px 0 0; }
+    .signup-form button { border-radius: 0 0 12px 12px; }
+    .footer-top { flex-direction: column; gap: 2rem; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+    .how-badge { right: 0; }
+    .fe-card { grid-template-columns: 1fr; }
+    .fe-details { padding: 2rem 1.5rem; }
+    .fe-includes-grid { grid-template-columns: 1fr; }
+    .sg-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .fn-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .fn-left { text-align: left; }
+    .fn-left .section-label { text-align: left; }
+    .wa-float { bottom: 1.5rem; right: 1.5rem; }
+    .wa-btn { width: 52px; height: 52px; }
+    .wa-btn svg { width: 26px; height: 26px; }
+  }
+
+  @media (max-width: 480px) {
+    .pillars-grid { grid-template-columns: 1fr; }
+    .exp-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+    .cities-grid { grid-template-columns: 1fr; }
+    .trust-bar { gap: 2rem; }
+    nav { padding: 1rem; }
+    nav.scrolled { padding: 0.8rem 1rem; }
+    .fe-meta-row { grid-template-columns: 1fr 1fr; }
+    .sg-manifesto-line { font-size: 1.1rem; }
+    .contact-wa-number { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#featured-experience" onclick="toggleMenu()">Next Trip</a>
+  <a href="#problem" onclick="toggleMenu()">The Problem</a>
+  <a href="#philosophy" onclick="toggleMenu()">Philosophy</a>
+  <a href="#experiences" onclick="toggleMenu()">Experiences</a>
+  <a href="#cities" onclick="toggleMenu()">Cities</a>
+  <a href="#contact" onclick="toggleMenu()">Contact</a>
+  <a href="#signup" onclick="toggleMenu()">Join Waitlist</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a class="nav-logo" href="#" aria-label="100kms.com Home">
+    <svg viewBox="0 0 128 52" xmlns="http://www.w3.org/2000/svg" style="height:48px;width:auto">
+      <defs>
+        <filter id="ls" x="-20%" y="-20%" width="140%" height="160%">
+          <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="rgba(0,0,0,0.4)"/>
+        </filter>
+      </defs>
+      <!-- Post -->
+      <rect class="logo-post-rect" x="17.5" y="33" width="5.5" height="17" rx="1.5" fill="white"/>
+      <!-- Board body -->
+      <path class="logo-board-path" d="M3 7 L36 7 Q40 7 40 11 L40 31 Q40 35 36 35 L3 35 Q0 35 0 31 L0 11 Q0 7 3 7 Z" fill="white" filter="url(#ls)"/>
+      <!-- Arrow point on right -->
+      <path class="logo-board-path" d="M36 7 L44 21 L36 35 L40 35 Q40 35 40 31 L40 11 Q40 7 36 7 Z" fill="rgba(255,255,255,0.75)"/>
+      <!-- 100 inside board -->
+      <text class="logo-100-num" x="20" y="27" text-anchor="middle" font-family="'Cormorant Garamond',Georgia,serif" font-size="17" font-weight="600" fill="#1C1A16" letter-spacing="-0.5">100</text>
+      <!-- kms beside board -->
+      <text class="logo-kms-text" x="52" y="30" text-anchor="start" font-family="'Cormorant Garamond',Georgia,serif" font-size="24" font-weight="400" fill="white" letter-spacing="1.5">kms</text>
+      <!-- sunrise dot accent -->
+      <circle class="logo-accent-dot" cx="116" cy="28" r="3" fill="#E8845A"/>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#featured-experience">Next Trip</a></li>
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#cities">Cities</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#signup" class="nav-cta">Join Waitlist</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-label">A New Way to Explore</span>
+    <h1>Extraordinary<br>Experiences. Within<br><em>100 Kilometers.</em></h1>
+    <p class="hero-sub">Discover hidden destinations, local culture, nature escapes, food trails, heritage journeys, and unforgettable day trips—all close enough to return home before dinner.</p>
+    <div class="hero-buttons">
+      <a href="https://wa.me/919945278872?text=Hello+100kms+Team%2C+I+am+interested+in+joining+the+upcoming+Pune+experience.+Please+share+itinerary%2C+meeting+point%2C+inclusions+and+available+seats.+Thank+you." target="_blank" rel="noopener" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>
+        Chat On WhatsApp
+      </a>
+      <a href="#philosophy" class="btn-secondary">Explore the Vision</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-bar-inner">
+    <div class="stat-item">
+      <div class="stat-num">100<span style="font-size:1.2rem">km</span></div>
+      <div class="stat-label">Maximum Distance</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Hidden Experiences</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Launch Cities</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1 Day</div>
+      <div class="stat-label">All You Need</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════ -->
+<!-- FEATURED EXPERIENCE -->
+<!-- ════════════════════════════════════ -->
+<section id="featured-experience">
+  <div class="container">
+    <div class="fe-header fade-up">
+      <span class="section-label" style="text-align:center;display:block">Featured Experience</span>
+      <h2 class="section-title">Our First Curated Journey<br>Is <em>Almost Here</em></h2>
+      <p class="section-body">A carefully designed one-day experience for explorers who want meaningful travel without long vacations.</p>
+    </div>
+
+    <div class="fe-card fade-up">
+      <!-- IMAGE SIDE -->
+      <div class="fe-image">
+        <img src="https://images.unsplash.com/photo-1590077428593-a55bb07c4665?w=900&q=85&auto=format&fit=crop" alt="Sinhagad Heritage" loading="lazy">
+        <div class="fe-image-overlay"></div>
+        <div class="fe-image-badges">
+          <span class="fe-badge fe-badge-live">● Booking Open</span>
+          <span class="fe-badge fe-badge-slots">Only 10 Seats</span>
+        </div>
+        <div class="fe-image-bottom">
+          <div class="fe-dest-name">Sinhagad Heritage<br>&amp; Village Experience</div>
+          <div class="fe-dest-sub">📍 Starting from Pune · 35 km from city</div>
+        </div>
+      </div>
+
+      <!-- DETAILS SIDE -->
+      <div class="fe-details">
+
+        <div class="fe-meta-row">
+          <div class="fe-meta-item">
+            <span class="fe-meta-label">Date</span>
+            <span class="fe-meta-value">Coming Weekend</span>
+          </div>
+          <div class="fe-meta-item">
+            <span class="fe-meta-label">Group Size</span>
+            <span class="fe-meta-value">Max 10 People</span>
+          </div>
+        </div>
+
+        <div class="fe-meta-row">
+          <div class="fe-meta-item">
+            <span class="fe-meta-label">Departure</span>
+            <span class="fe-meta-value">6:00 AM</span>
+          </div>
+          <div class="fe-meta-item">
+            <span class="fe-meta-label">Return</span>
+            <span class="fe-meta-value">8:00 PM</span>
+          </div>
+        </div>
+
+        <div class="fe-price-block">
+          <div class="fe-price">₹2,499</div>
+          <div class="fe-price-note">per person · all inclusive</div>
+        </div>
+
+        <div class="fe-includes">
+          <div class="fe-includes-title">What's Included</div>
+          <div class="fe-includes-grid">
+            <div class="fe-include-item"><span class="fe-include-check">✓</span> Comfortable Transport</div>
+            <div class="fe-include-item"><span class="fe-include-check">✓</span> Local Breakfast</div>
+            <div class="fe-include-item"><span class="fe-include-check">✓</span> Heritage Storytelling</div>
+            <div class="fe-include-item"><span class="fe-include-check">✓</span> Scenic Viewpoints</div>
+            <div class="fe-include-item"><span class="fe-include-check">✓</span> Photography Stops</div>
+            <div class="fe-include-item"><span class="fe-include-check">✓</span> Small Group Only</div>
+          </div>
+        </div>
+
+        <div class="fe-highlights">
+          <div class="fe-highlights-title">Experience Highlights</div>
+          <div class="fe-highlights-row">
+            <span class="fe-highlight-tag">🌅 Sunrise Drive</span>
+            <span class="fe-highlight-tag">🍳 Village Breakfast</span>
+            <span class="fe-highlight-tag">🏰 Heritage Exploration</span>
+            <span class="fe-highlight-tag">🤫 Hidden Local Stories</span>
+            <span class="fe-highlight-tag">🌿 Nature Stops</span>
+            <span class="fe-highlight-tag">🏡 Home Same Day</span>
+          </div>
+        </div>
+
+        <div class="fe-buttons">
+          <a href="https://wa.me/919945278872?text=Hello+100kms+Team%2C%0A%0AI+am+interested+in+joining+the+upcoming+Pune+experience.%0A%0APlease+share%3A%0A%E2%80%A2+Itinerary%0A%E2%80%A2+Meeting+Point%0A%E2%80%A2+Inclusions%0A%E2%80%A2+Available+Seats%0A%0AThank+you." target="_blank" rel="noopener" class="btn-whatsapp">
+            <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>
+            Chat On WhatsApp
+          </a>
+          <button class="btn-reserve" onclick="openPopup()">Reserve My Interest</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- RESERVE INTEREST POPUP -->
+<!-- ════════════════════════════════════ -->
+<div class="popup-overlay" id="reservePopup">
+  <div class="popup-box">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div id="popupFormContent">
+      <h3>Reserve Your Interest</h3>
+      <p>Share your details and our team will reach out on WhatsApp to confirm your spot.</p>
+      <div class="popup-form">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-input" id="ri-name" placeholder="Full Name" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="ri-email" placeholder="your@email.com" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number</label>
+          <input type="tel" class="form-input" id="ri-mobile" placeholder="+91 98765 43210" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Number of Seats</label>
+          <input type="number" class="form-input" id="ri-seats" placeholder="e.g. 2" min="1" max="10">
+        </div>
+        <button class="popup-submit" onclick="submitReserve()">Reserve My Interest →</button>
+      </div>
+    </div>
+    <div class="popup-success" id="popupSuccess">
+      <span class="popup-success-icon">🙏</span>
+      <h3>Thank You!</h3>
+      <p>Our team will contact you shortly on WhatsApp to confirm your seat for the Sinhagad experience.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════ -->
+<!-- SMALL GROUPS -->
+<!-- ════════════════════════════════════ -->
+<section id="small-groups">
+  <div class="container">
+    <span class="section-label" style="text-align:center;display:block">Our Promise</span>
+    <h2 class="section-title" style="text-align:center;max-width:100%">Travel Better.<br><em style="color:var(--gold-light)">Not Bigger.</em></h2>
+    <p class="sg-intro">We believe the best experiences happen in small, like-minded groups where every person gets individual attention, and every moment feels intentional.</p>
+
+    <div class="sg-grid">
+      <div class="sg-card">
+        <span class="sg-card-icon">👥</span>
+        <h3>Maximum 10 People</h3>
+        <p>Small groups mean personal attention, genuine conversations, and experiences that feel tailor-made — not mass-produced.</p>
+      </div>
+      <div class="sg-card">
+        <span class="sg-card-icon">🚌</span>
+        <h3>No Crowded Buses</h3>
+        <p>Comfortable, private transport for your group. No strangers, no compromises, no waiting. Just your kind of people.</p>
+      </div>
+      <div class="sg-card">
+        <span class="sg-card-icon">⏳</span>
+        <h3>No Rushed Itineraries</h3>
+        <p>Every moment is paced for depth, not speed. You'll linger where it matters and leave only when you're ready.</p>
+      </div>
+      <div class="sg-card">
+        <span class="sg-card-icon">🚫</span>
+        <h3>No Tourist Traps</h3>
+        <p>We go where the guidebooks don't. Every destination is chosen for authenticity, beauty, and local significance.</p>
+      </div>
+      <div class="sg-card">
+        <span class="sg-card-icon">🏷️</span>
+        <h3>No Mass-Market Travel</h3>
+        <p>We're not a tour operator. We're a curation service. Every experience is designed from scratch, not copied from a catalogue.</p>
+      </div>
+      <div class="sg-card">
+        <span class="sg-card-icon">✨</span>
+        <h3>Meaningful Exploration</h3>
+        <p>Like-minded explorers, shared discoveries, and stories you'll still be telling years from now. That's the 100kms experience.</p>
+      </div>
+    </div>
+
+    <div class="sg-manifesto">
+      <span class="sg-manifesto-line">Maximum 10 participants.</span>
+      <span class="sg-manifesto-line">No crowded buses.</span>
+      <span class="sg-manifesto-line">No rushed itineraries.</span>
+      <span class="sg-manifesto-line">No tourist traps.</span>
+      <span class="sg-manifesto-line">No mass-market travel.</span>
+      <span class="sg-manifesto-line accent">Just meaningful exploration with like-minded people.</span>
+    </div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="problem-visual fade-up">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=800&q=80&auto=format&fit=crop" alt="Busy urban life" loading="lazy">
+        <div class="problem-img-caption">"The world outside your city is waiting — most people never look."</div>
+      </div>
+      <div>
+        <span class="section-label">The Problem</span>
+        <h2 class="section-title">Life is busy. <em>Adventures</em> shouldn't wait.</h2>
+        <p class="section-body" style="margin-bottom:2.5rem">Most people believe meaningful travel requires weeks of planning, expensive flights, and time they don't have. But the truth is hiding in plain sight.</p>
+        <div class="problem-cards">
+          <div class="problem-card">
+            <div class="problem-icon">⏱️</div>
+            <div>
+              <h4>No Time for Long Vacations</h4>
+              <p>Working professionals and families rarely get more than 2–3 days of free time. Traditional travel demands a week minimum.</p>
+            </div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-icon">✈️</div>
+            <div>
+              <h4>Travel Is Getting Expensive</h4>
+              <p>Flight costs, hotels, and international travel have made quality experiences inaccessible for most households.</p>
+            </div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-icon">🗺️</div>
+            <div>
+              <h4>Nearby Gems Stay Undiscovered</h4>
+              <p>Hundreds of extraordinary places exist within one hour of your city. Nobody tells you about them. Until now.</p>
+            </div>
+          </div>
+          <div class="problem-card">
+            <div class="problem-icon">😔</div>
+            <div>
+              <h4>The Waiting Game</h4>
+              <p>People delay experiences, waiting for the perfect holiday. Weeks become months. Months become years. Life happens in between.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="container">
+    <div style="max-width:640px">
+      <span class="section-label" style="color:var(--sunrise-light)">Our Philosophy</span>
+      <h2 class="section-title" style="color:var(--cream)">We believe <em style="color:var(--gold-light)">life-changing</em> moments exist right outside your door.</h2>
+      <p class="section-body">Adventure doesn't require a flight. It requires curiosity, a good guide, and the courage to explore what's already near.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar fade-up">
+        <div class="pillar-num">01</div>
+        <span class="pillar-icon">🏘️</span>
+        <h3>Close to Home</h3>
+        <p>Every experience is within 100 kilometers. No flights, no long drives, no jet lag. Just pure, accessible adventure.</p>
+      </div>
+      <div class="pillar fade-up">
+        <div class="pillar-num">02</div>
+        <span class="pillar-icon">✨</span>
+        <h3>Safe & Curated</h3>
+        <p>Every destination is personally vetted, safety-checked, and thoughtfully described. No surprises, only discoveries.</p>
+      </div>
+      <div class="pillar fade-up">
+        <div class="pillar-num">03</div>
+        <span class="pillar-icon">🌅</span>
+        <h3>Return the Same Day</h3>
+        <p>Leave in the morning, return by evening. Designed for real life — one-day experiences that feel like a week away.</p>
+      </div>
+      <div class="pillar fade-up">
+        <div class="pillar-num">04</div>
+        <span class="pillar-icon">🌿</span>
+        <h3>Support Local Communities</h3>
+        <p>Every journey you take directly supports local artisans, farmers, innkeepers, and communities. Travel that gives back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE CATEGORIES -->
+<section id="experiences">
+  <div class="container">
+    <div class="experiences-header">
+      <div>
+        <span class="section-label">What's Waiting</span>
+        <h2 class="section-title">Eight ways to <em>rediscover</em> the world nearby.</h2>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text-light);max-width:260px;text-align:right;font-weight:300;line-height:1.7">All experiences within 100km of your city, curated for depth, beauty, and meaning.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card" style="transition-delay:0s">
+        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80&auto=format&fit=crop" alt="Nature Escapes" loading="lazy">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-info">
+          <span class="exp-tag">Outdoors</span>
+          <h3>Nature Escapes</h3>
+          <p>Forests, waterfalls &amp; untouched valleys</p>
+        </div>
+      </div>
+      <div class="exp-card" style="transition-delay:0.08s">
+        <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=600&q=80&auto=format&fit=crop" alt="Heritage Trails" loading="lazy">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-info">
+          <span class="exp-tag">History</span>
+          <h3>Heritage Trails</h3>
+          <p>Temples, forts &amp; forgotten kingdoms</p>
+        </div>
+      </div>
+      <div class="exp-card" style="transition-delay:0.16s">
+        <img src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&q=80&auto=format&fit=crop" alt="Food Journeys" loading="lazy">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-info">
+          <span class="exp-tag">Culinary</span>
+          <h3>Food Journeys</h3>
+          <p>Local markets, street food &amp; farm-to-table</p>
+        </div>
+      </div>
+      <div class="exp-card" style="transition-delay:0.24s">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=80&auto=format&fit=crop" alt="Village Experiences" loading="lazy">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-info">
+          <span class="exp-tag">Culture</span>
+          <h3>Village Experiences</h3>
+          <p>Rural life, traditions &amp; slow living</p>
+        </div>
+      </div>
+      <div class="exp-card" style="transition-delay:0.08s">
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&q=80&auto=format&fit=crop" alt="Art &amp; Craft Discovery" loading="lazy">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-info">
+          <span class="exp-tag">Art</span>
+          <h3>Art &amp; Craft Discovery</h3>
+          <p>Weavers, potters &amp; master artisans</p>
+        </div>
+      </div>
+      <div class="exp-card" style="transition-delay:0.16s">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80&auto=format&fit=crop" alt="Wellness Retreats" loading="lazy">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-info">
+          <span class="exp-tag">Wellness</span>
+          <h3>Wellness Retreats</h3>
+          <p>Yoga, meditation &amp; nature healing</p>
+        </div>
+      </div>
+      <div class="exp-card" style="transition-delay:0.24s">
+        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80&auto=format&fit=crop" alt="Photography Tours" loading="lazy">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-info">
+          <span class="exp-tag">Photography</span>
+          <h3>Photography Tours</h3>
+          <p>Golden hour, landscapes &amp; portraits</p>
+        </div>
+      </div>
+      <div class="exp-card" style="transition-delay:0.32s">
+        <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=600&q=80&auto=format&fit=crop" alt="Hidden Gems" loading="lazy">
+        <div class="exp-card-overlay"></div>
+        <div class="exp-card-info">
+          <span class="exp-tag">Discover</span>
+          <h3>Hidden Gems</h3>
+          <p>Secret spots only locals know</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="how-grid">
+      <div>
+        <span class="section-label">How It Works</span>
+        <h2 class="section-title">Three steps to your next <em>great story.</em></h2>
+        <p class="section-body" style="margin-bottom:3rem">No complicated planning. No travel agents. Just choose, go, and come back with a story worth telling.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num-wrap"><div class="step-num">1</div></div>
+            <div class="step-content">
+              <h3>Choose Your City</h3>
+              <p>Select from our growing network of Indian cities. We've mapped extraordinary experiences radiating out in every direction from where you live.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num-wrap"><div class="step-num">2</div></div>
+            <div class="step-content">
+              <h3>Select an Experience</h3>
+              <p>Browse curated categories — nature, heritage, food, art, wellness. Filter by distance, mood, or group type. Every listing tells the full story.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num-wrap"><div class="step-num">3</div></div>
+            <div class="step-content">
+              <h3>Travel, Explore, Return Home</h3>
+              <p>Wake up early, drive out into the world, experience something real — and be home for dinner. That's the 100kms promise.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="how-visual">
+        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80&auto=format&fit=crop" alt="Road trip" loading="lazy">
+        <div class="how-badge">
+          <span class="how-badge-num">1</span>
+          <span class="how-badge-text">Day is all you need</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision">
+  <div class="vision-bg"></div>
+  <div class="container">
+    <div class="vision-content">
+      <span class="section-label" style="color:var(--sunrise-light)">The Vision</span>
+      <div class="vision-quote">
+        We imagine a future where every city resident can access meaningful experiences, local culture, and natural beauty — without expensive vacations or complicated planning.
+      </div>
+      <p class="vision-author">— The Founders, 100kms.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section id="cities">
+  <div class="container">
+    <span class="section-label">Coming Soon</span>
+    <h2 class="section-title">Launching first in <em>six cities.</em></h2>
+    <p class="section-body" style="margin-bottom:0">Six of India's greatest cities, surrounded by extraordinary places nobody talks about. Your next adventure is already close.</p>
+    <div class="cities-grid">
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1580308893349-2e7c12e2c3a8?w=600&q=80&auto=format&fit=crop" alt="Bangalore" loading="lazy">
+        <div class="city-overlay"></div>
+        <div class="city-info"><div><h3>Bangalore</h3><p>Nandi Hills, Coorg, Chikmagalur &amp; more</p></div><span class="city-badge">First Launch</span></div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?w=600&q=80&auto=format&fit=crop" alt="Pune" loading="lazy">
+        <div class="city-overlay"></div>
+        <div class="city-info"><div><h3>Pune</h3><p>Sinhagad, Mahabaleshwar, Lavasa &amp; beyond</p></div><span class="city-badge">First Launch</span></div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=600&q=80&auto=format&fit=crop" alt="Mumbai" loading="lazy">
+        <div class="city-overlay"></div>
+        <div class="city-info"><div><h3>Mumbai</h3><p>Alibaug, Matheran, Igatpuri &amp; coastal escapes</p></div><span class="city-badge">Coming Soon</span></div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1626015365107-0e24a5a0c741?w=600&q=80&auto=format&fit=crop" alt="Hyderabad" loading="lazy">
+        <div class="city-overlay"></div>
+        <div class="city-info"><div><h3>Hyderabad</h3><p>Nagarjuna Sagar, Bidar, Warangal forts</p></div><span class="city-badge">Coming Soon</span></div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?w=600&q=80&auto=format&fit=crop" alt="Chennai" loading="lazy">
+        <div class="city-overlay"></div>
+        <div class="city-info"><div><h3>Chennai</h3><p>Mahabalipuram, Pondicherry, Yelagiri &amp; more</p></div><span class="city-badge">Coming Soon</span></div>
+      </div>
+      <div class="city-card">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80&auto=format&fit=crop" alt="Delhi" loading="lazy">
+        <div class="city-overlay"></div>
+        <div class="city-info"><div><h3>Delhi</h3><p>Sariska, Sultanpur, Surajkund &amp; hidden trails</p></div><span class="city-badge">Coming Soon</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNUP -->
+<section id="signup">
+  <div class="signup-bg-text">100</div>
+  <div class="container">
+    <div class="signup-content">
+      <span class="section-label">Join the Movement</span>
+      <h2 class="section-title">The World Around You Is <em>Bigger</em> Than You Think.</h2>
+      <p class="section-body">Be among the first to know when 100kms.com launches in your city. Early access. Exclusive experiences. Curated just for you.</p>
+      <div class="signup-form" id="signupForm">
+        <input type="email" id="emailInput" placeholder="Enter your email address" autocomplete="email">
+        <button onclick="handleSignup()">Join Waitlist</button>
+      </div>
+      <div class="success-msg" id="successMsg">
+        🎉 You're on the list! We'll be in touch when we launch near you.
+      </div>
+      <p class="signup-note">No spam. Only extraordinary experiences. Unsubscribe anytime.</p>
+    </div>
+    <div class="trust-bar">
+      <div class="trust-item"><span class="trust-num">2,400+</span><div class="trust-label">Early Signups</div></div>
+      <div class="trust-item"><span class="trust-num">500+</span><div class="trust-label">Experiences Mapped</div></div>
+      <div class="trust-item"><span class="trust-num">100%</span><div class="trust-label">Free to Discover</div></div>
+      <div class="trust-item"><span class="trust-num">6</span><div class="trust-label">Launch Cities</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- CONTACT SECTION -->
+<!-- ════════════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <span class="section-label" style="text-align:center;display:block">Get In Touch</span>
+      <h2 class="section-title" style="max-width:100%;text-align:center">Questions Before<br>You <em>Join?</em></h2>
+      <p class="section-body" style="max-width:100%;text-align:center;margin:1rem auto 3rem">We would love to help you choose the right experience. Our team is available on WhatsApp for quick answers.</p>
+      <div class="contact-card fade-up">
+        <div class="contact-wa-number">+91 99452 78872</div>
+        <div class="contact-wa-label">WhatsApp · Available 9AM – 8PM</div>
+        <div class="contact-divider"></div>
+        <a href="https://wa.me/919945278872?text=Hello+100kms+Team%2C+I+have+a+question+about+your+upcoming+experiences." target="_blank" rel="noopener" class="btn-whatsapp" style="width:100%;max-width:320px">
+          <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg" style="width:20px;height:20px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>
+          Chat On WhatsApp
+        </a>
+        <div class="contact-email">Or email us at <a href="mailto:hello@100kms.com">hello@100kms.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════ -->
+<!-- FOUNDER NOTE -->
+<!-- ════════════════════════════════════ -->
+<section id="founder-note">
+  <div class="container">
+    <div class="fn-inner">
+      <div class="fn-left fade-up">
+        <span class="fn-deco">❝</span>
+        <span class="section-label">Our Story</span>
+        <h2>Why We<br>Started<br>100kms</h2>
+      </div>
+      <div class="fn-right fade-up">
+        <p class="fn-para">We believe extraordinary memories should not require expensive vacations, complicated planning, multiple days off, or flights.</p>
+        <p class="fn-para">Some of the most meaningful journeys are the ones closest to home — the ones where you discover that the village just outside your city has a story that stretches back centuries, or that a valley you've driven past a hundred times is breathtaking at sunrise.</p>
+        <p class="fn-para">100kms exists to help people rediscover the beauty, culture, food, history, and experiences that already surround them. To make meaningful travel accessible to everyone — not just those with time and money for long vacations.</p>
+        <div class="fn-tagline">Adventure doesn't require a flight.</div>
+        <div class="fn-sig">— Team 100kms</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h2>100kms.com</h2>
+        <p>Adventure Doesn't Require A Flight.</p>
+        <div class="footer-contact-row" style="margin-top:1.2rem">
+          <a href="https://wa.me/919945278872" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/></svg>
+            +91 99452 78872
+          </a>
+          <div class="footer-email" style="margin-top:0.5rem;font-size:0.82rem;color:rgba(255,255,255,0.35)">
+            <a href="mailto:hello@100kms.com" style="color:rgba(255,255,255,0.35);text-decoration:none;transition:color 0.3s" onmouseover="this.style.color='rgba(255,255,255,0.7)'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">hello@100kms.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#featured-experience">Experiences</a></li>
+          <li><a href="#cities">Cities</a></li>
+          <li><a href="#philosophy">Vision</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#founder-note">Our Story</a></li>
+          <li><a href="#">For Local Partners</a></li>
+          <li><a href="#">Travel Guides</a></li>
+          <li><a href="mailto:hello@100kms.com">hello@100kms.com</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 100kms.com. All rights reserved. Made with love for India.</p>
+      <div class="footer-social">
+        <a href="#" title="Instagram">Ig</a>
+        <a href="#" title="Twitter/X">𝕏</a>
+        <a href="#" title="LinkedIn">In</a>
+        <a href="#" title="YouTube">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════ -->
+<!-- WHATSAPP FLOATING BUTTON -->
+<!-- ════════════════════════════════════ -->
+<div class="wa-float">
+  <span class="wa-float-label">Ask About The Next Trip</span>
+  <a class="wa-btn" href="https://wa.me/919945278872?text=Hello+100kms+Team%2C+I+want+to+know+about+the+next+trip.+Please+share+details." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.480-8.413Z"/>
+    </svg>
+  </a>
+</div>
+
+<script>
+  // ── NAV SCROLL ──
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    const m = document.getElementById('mobileMenu');
+    m.classList.toggle('open');
+    document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+  }
+
+  // ── POPUP ──
+  function openPopup() {
+    document.getElementById('reservePopup').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePopup() {
+    document.getElementById('reservePopup').classList.remove('open');
+    document.body.style.overflow = '';
+    // reset form for next open
+    setTimeout(() => {
+      document.getElementById('popupFormContent').style.display = '';
+      document.getElementById('popupSuccess').style.display = 'none';
+      ['ri-name','ri-email','ri-mobile','ri-seats'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }, 400);
+  }
+  // Close popup on overlay click
+  document.getElementById('reservePopup').addEventListener('click', function(e) {
+    if (e.target === this) closePopup();
+  });
+
+  function submitReserve() {
+    const name = document.getElementById('ri-name').value.trim();
+    const email = document.getElementById('ri-email').value.trim();
+    const mobile = document.getElementById('ri-mobile').value.trim();
+
+    if (!name || !email || !mobile) {
+      ['ri-name','ri-email','ri-mobile'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el.value.trim()) {
+          el.style.borderColor = '#E85A5A';
+          el.style.background = '#FFF8F8';
+          setTimeout(() => { el.style.borderColor = ''; el.style.background = ''; }, 2000);
+        }
+      });
+      return;
+    }
+
+    document.getElementById('popupFormContent').style.display = 'none';
+    document.getElementById('popupSuccess').style.display = 'block';
+  }
+
+  // ── SCROLL ANIMATIONS ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up, .problem-card, .exp-card, .city-card, .step, .sg-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // stagger problem cards
+  document.querySelectorAll('.problem-card').forEach((c, i) => { c.style.transitionDelay = `${i * 0.1}s`; });
+  // stagger city cards
+  document.querySelectorAll('.city-card').forEach((c, i) => { c.style.transitionDelay = `${i * 0.1}s`; });
+  // stagger steps
+  document.querySelectorAll('.step').forEach((s, i) => { s.style.transitionDelay = `${i * 0.15}s`; });
+  // stagger sg cards
+  document.querySelectorAll('.sg-card').forEach((c, i) => { c.style.transitionDelay = `${i * 0.08}s`; });
+
+  // ── EMAIL SIGNUP ──
+  function handleSignup() {
+    const email = document.getElementById('emailInput').value.trim();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      const inp = document.getElementById('emailInput');
+      inp.style.borderColor = '#E85A5A';
+      inp.style.background = '#FFF5F5';
+      inp.focus();
+      setTimeout(() => { inp.style.borderColor = ''; inp.style.background = ''; }, 2000);
+      return;
+    }
+    document.getElementById('signupForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    document.querySelector('.signup-note').style.display = 'none';
+  }
+  document.getElementById('emailInput').addEventListener('keydown', e => { if (e.key === 'Enter') handleSignup(); });
+
+  // ── SMOOTH SCROLL ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const top = target.getBoundingClientRect().top + window.scrollY - nav.offsetHeight - 20;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
